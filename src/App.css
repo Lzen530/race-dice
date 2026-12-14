@@ -355,7 +355,7 @@ nav div {
   flex: 1;
   display: flex;
   align-items: center;
-  padding: 8px;
+  padding: 4px 12px 4px 6px;
   font-size: 14px;
   border-width: 3px;
   gap: 10px;
@@ -394,8 +394,15 @@ nav div {
 .piece {
   display: inline-block;
   color: var(--color);
-  width: 42px;
-  aspect-ratio: 6/7;
+  width: clamp(84px, 11vh, 106px);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+}
+.piece img {
+  display: block;
+}
+.info .piece {
+  background: radial-gradient(ellipse at 50% 64%, color-mix(in srgb, var(--color) 23%, transparent), transparent 69%);
 }
 .piece svg,
 .piece img {
@@ -450,8 +457,8 @@ nav div {
   .race .theme3 .board {
     aspect-ratio: 1.51;
   }
-  .race .theme3 .pieces .piece {
-    width: 46%;
+  .theme3 .count1 .piece {
+    width: 59%;
   }
 }
 .tile {
@@ -531,22 +538,32 @@ nav div {
 }
 .pieces {
   position: absolute;
-  inset: auto -5% 33%;
+  inset: auto -8% 30%;
   display: flex;
   justify-content: center;
   z-index: 3;
   pointer-events: none;
-  filter: drop-shadow(0 1px 1px white);
 }
 .pieces .piece {
-  width: 53%;
+  width: 69%;
+  filter: drop-shadow(0 1px 1px #17244845);
 }
 .count2 .piece {
   width: 49%;
 }
+.count2 {
+  gap: 2%;
+  bottom: 32%;
+}
 .tile:has(.piece) {
   align-content: end;
-  padding-bottom: 0.38cqw;
+  padding-bottom: 0.2cqw;
+}
+.tile:has(.count1 .p0) {
+  border-color: #1260b7;
+}
+.tile:has(.count1 .p1) {
+  border-color: #be3333;
 }
 .tile:has(.piece) b {
   display: none;
@@ -688,7 +705,11 @@ nav div {
   font-size: 50px;
 }
 .result .piece {
-  width: 74px;
+  width: clamp(152px, 25vh, 232px);
+  background: radial-gradient(closest-side, #ffdc795c, transparent);
+}
+.result h2 {
+  margin: 4px 0 12px;
 }
 .result p {
   margin-bottom: 10px;
@@ -707,15 +728,28 @@ nav div {
 .rolling {
   animation: spin 0.2s linear infinite;
 }
-.move,
-.happy,
-.flash,
-.win {
+.flash {
   animation: pop 0.34s alternate infinite;
+}
+.piece:is(.move, .happy, .win) {
+  animation: lift 0.38s ease-in-out alternate infinite;
+}
+@keyframes lift {
+  to {
+    transform: translateY(-4px);
+  }
 }
 .damage,
 .lose {
   animation: shake 0.18s alternate 4;
+}
+.pieces .piece:is(.move, .happy, .win, .damage, .lose) {
+  animation-name: board-hop;
+}
+@keyframes board-hop {
+  to {
+    transform: translateY(-2px);
+  }
 }
 @keyframes spin {
   to {
@@ -799,10 +833,14 @@ nav div {
   }
   .info {
     font-size: 11px;
-    gap: 4px;
+    padding: 6px;
+    gap: 2px;
   }
   .info .piece {
-    width: 23px;
+    width: clamp(38px, 14vw, 72px);
+  }
+  .result .piece {
+    width: min(46vw, 185px);
   }
   .info strong {
     font-size: 14px;

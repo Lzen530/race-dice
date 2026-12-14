@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { preload } from 'react-dom'
 import { names } from '../utils/gameLogic'
 
 const files = import.meta.glob('../assets/characters/*/*.{png,webp}', {
@@ -11,6 +12,13 @@ export default function Character({ id, pose = 'idle' }) {
   const folder = '../assets/characters/' + (id ? 'bot' : 'player') + '/'
   const image = (name) => files[folder + name + '.webp'] || files[folder + name + '.png']
   const src = image(pose) || image('idle')
+  // 짧은 동작도 처음부터 보이도록 대기 중에 준비한다. React가 같은 URL 요청을 합친다.
+  if (pose === 'idle') {
+    for (const state of ['move', 'roll', 'happy', 'damage', 'win', 'lose']) {
+      const url = image(state)
+      if (url) preload(url, { as: 'image', fetchPriority: 'low' })
+    }
+  }
   return (
     <span className={'piece p' + id + ' ' + pose} role="img" aria-label={names[id]}>
       {src && failed !== src ? (
